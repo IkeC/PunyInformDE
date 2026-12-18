@@ -2920,6 +2920,9 @@ Object thedark "Darkness"
 		PrintMsg(MSG_RESTART_RESTORE_OR_QUIT);
 		_ReadPlayerInput(true);
 		verb_word = parse-->1;
+#IfDef LANG_DE;
+		_DE_AfterGameOption(verb_word);
+#EndIf;
 #Ifdef OPTIONAL_PROVIDE_UNDO_FINAL;
 		if(verb_word == 'undo') {
 			PerformUndo();

@@ -132,6 +132,7 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding $false
 Remove-Item "build\sterne.transcript.txt"       -ErrorAction SilentlyContinue
 Remove-Item "build\sterne.transcript.ascii.txt" -ErrorAction SilentlyContinue
 Remove-Item "build\sterne.transcript.z3.txt"    -ErrorAction SilentlyContinue
+Remove-Item "build\sterne_walkthrough.qzl"      -ErrorAction SilentlyContinue
 
 Write-Host "Generating temporary ASCII walkthrough..."
 $tempAsciiWalkthrough = [System.IO.Path]::GetTempFileName()
@@ -147,9 +148,11 @@ try {
         | Set-Content $tempAsciiWalkthrough -Encoding ASCII
 
     # ASCII transcript
+    Remove-Item "build\sterne_walkthrough.qzl" -ErrorAction SilentlyContinue
     cmd /c "tools\dfrotz.exe -m -q -Z 0 -T -w 999 -S 999 -n ""build\sterne.transcript.ascii.txt"" ""build\sterne.ascii.z5"" < ""$tempAsciiWalkthrough"""
 
     # Z3 transcript (reuses ASCII walkthrough — same commands, same ZSCII input)
+    Remove-Item "build\sterne_walkthrough.qzl" -ErrorAction SilentlyContinue
     cmd /c "tools\dfrotz.exe -m -q -Z 0 -T -w 999 -S 999 -n ""build\sterne.transcript.z3.txt"" ""build\sterne.z3"" < ""$tempAsciiWalkthrough"""
 } finally {
     Remove-Item $tempAsciiWalkthrough -ErrorAction SilentlyContinue
@@ -168,9 +171,12 @@ $tmpUnicode = [System.IO.Path]::GetTempFileName()
 try {
     $lines = Get-Content "example\sterne.walkthrough.txt" -Encoding UTF8
     [System.IO.File]::WriteAllLines($tmpUnicode, $lines, $utf8NoBom)
+    Remove-Item "build\sterne_walkthrough.qzl" -ErrorAction SilentlyContinue
     cmd /c "tools\dfrotz.exe -m -q -Z 0 -T -w 999 -S 999 -n ""build\sterne.transcript.txt"" ""build\sterne.z5"" < ""$tmpUnicode"""
 } finally {
     Remove-Item $tmpUnicode -ErrorAction SilentlyContinue
 }
+
+Remove-Item "build\sterne_walkthrough.qzl" -ErrorAction SilentlyContinue
 
 Write-Host "Build complete: build\sterne.z5, build\sterne.z6, build\sterne.ascii.z5, build\sterne.z3, build\sterne.transcript.txt, build\sterne.transcript.ascii.txt, build\sterne.transcript.z3.txt"

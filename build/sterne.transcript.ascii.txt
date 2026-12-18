@@ -7,7 +7,7 @@ Wer -- und warum? Es wird Zeit, das herauszufinden.
 
 Das Schiff der Sterne
 Ein kurzes Abenteuer auf hoher See.
-Release 1 / Serial number 261118 / Inform v6.44 PunyInformDE v6.9 R
+Release 1 / Serial number 261218 / Inform v6.44 PunyInformDE v6.9 R
 
 Die Kapitaenskajuete
 Die enge Kajuete des Kapitaens auf dem Segelschiff Sternwind. Ein alter Schreibtisch steht an der Nordwand, bedeckt mit vergilbten Seekarten. Eine hoelzerne Koje liegt an der Ostwand. Eine schwere Eichentuer fuehrt nach Norden in den Schiffsgang.
@@ -348,6 +348,9 @@ Damit endet das Gespraech.
 
 [Du hast 1 Punkt erhalten.]
 
+> speichern
+Ok.
+
 > nimm das fernrohr
 Du nimmst das Messing-Fernrohr an dich.
 
@@ -366,4 +369,71 @@ Du senkst das Fernrohr und laechelst. Das Abenteuer kann beginnen!
 
 In diesem Spiel hast du 5 von 5 moeglichen Punkten erreicht, in 87 Zuegen.
 
-Moechtest du NEUSTART, WIEDERHERSTELLEN, die VOLLE Punktzahl dieses Spiels angeben oder BEENDEN? 
+Moechtest du NEUSTART, LADEN, die VOLLE Punktzahl dieses Spiels angeben oder BEENDEN? volle
+
+Die Punktzahl setzt sich wie folgt zusammen:
+     5 fuer bemerkenswerte Aktionen
+
+     5 insgesamt (von 5)
+
+Moechtest du NEUSTART, LADEN, die VOLLE Punktzahl dieses Spiels angeben oder BEENDEN? laden
+Ok.
+
+> nimm das fernrohr
+Du nimmst das Messing-Fernrohr an dich.
+
+> untersuche es
+Du richtest das Messing-Fernrohr nach Osten und schaust hindurch.
+Am Horizont, im letzten Licht der Sonne, liegt eine Insel! Auf einem
+Felsen erkennst du deutlich ein eingemeiseltes Kreuz -- das Zeichen
+fuer einen vergrabenen Schatz.
+
+Du senkst das Fernrohr und laechelst. Das Abenteuer kann beginnen!
+
+[Du hast 1 Punkt erhalten.]
+
+
+  *** Du hast gewonnen! ***
+
+In diesem Spiel hast du 5 von 5 moeglichen Punkten erreicht, in 87 Zuegen.
+
+Moechtest du NEUSTART, LADEN, die VOLLE Punktzahl dieses Spiels angeben oder BEENDEN? neustart
+
+
+
+Du wachst auf. Die Kajuete schwankt im Seegang, und Licht faellt durch das kleine Bullauge. Du erinnerst dich: Gestern Abend hat jemand deine Kajuetentuer von aussen abgeschlossen.
+
+Wer -- und warum? Es wird Zeit, das herauszufinden.
+
+Das Schiff der Sterne
+Ein kurzes Abenteuer auf hoher See.
+Release 1 / Serial number 261218 / Inform v6.44 PunyInformDE v6.9 R
+
+Die Kapitaenskajuete
+Die enge Kajuete des Kapitaens auf dem Segelschiff Sternwind. Ein alter Schreibtisch steht an der Nordwand, bedeckt mit vergilbten Seekarten. Eine hoelzerne Koje liegt an der Ostwand. Eine schwere Eichentuer fuehrt nach Norden in den Schiffsgang.
+
+Hier befinden sich ein Stuhl, dein Personalausweis, meine Jacke, sein Tagebuch, unser Logbuch, ein Geraet und eine Seekiste (geschlossen).
+
+> laden
+Ok.
+
+> nimm das fernrohr
+Du nimmst das Messing-Fernrohr an dich.
+
+> untersuche es
+Du richtest das Messing-Fernrohr nach Osten und schaust hindurch.
+Am Horizont, im letzten Licht der Sonne, liegt eine Insel! Auf einem
+Felsen erkennst du deutlich ein eingemeiseltes Kreuz -- das Zeichen
+fuer einen vergrabenen Schatz.
+
+Du senkst das Fernrohr und laechelst. Das Abenteuer kann beginnen!
+
+[Du hast 1 Punkt erhalten.]
+
+
+  *** Du hast gewonnen! ***
+
+In diesem Spiel hast du 5 von 5 moeglichen Punkten erreicht, in 87 Zuegen.
+
+Moechtest du NEUSTART, LADEN, die VOLLE Punktzahl dieses Spiels angeben oder BEENDEN? beenden
+

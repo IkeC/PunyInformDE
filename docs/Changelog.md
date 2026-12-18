@@ -1,5 +1,22 @@
 # PunyInformDE Changelog
 
+## 2026-12-18 - German after-game prompt options (#27)
+
+The German after-game prompt (`MSG_RESTART_RESTORE_OR_QUIT`) now accepts the
+options it advertises:
+
+- `NEUSTART` restarts the game.
+- `LADEN` (and `lade`) loads a saved game.
+- `BEENDEN` (in addition to `beende`/`ende`) quits.
+- `VOLLE` / `VOLLEPUNKTE` prints the full score breakdown when
+  `OPTIONAL_FULL_SCORE` is enabled.
+
+The German options are handled in `lib/puny.h`'s after-game loop via
+`_DE_AfterGameOption` in `lib/de/grammar_de.h`; the English built-in words
+remain accepted. The Sterne walkthrough saves before the final step and then
+covers successful `LADEN`, full score, restart, and quit from the winning
+screen, including the ASCII build.
+
 ## 2026-11-18 - PunyInform 6.9 synchronization
 
 Updated the shared library to PunyInform 6.9 and included the subsequent fix

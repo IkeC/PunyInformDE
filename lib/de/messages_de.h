@@ -151,14 +151,14 @@ Constant MSG_NOW_DARK "^Es ist nun stockdunkel hier.";
 #IfDef OPTIONAL_FULL_SCORE;
 #IfDef OPTIONAL_SCORED;
 #Ifndef MSG_FULLSCORE_OBJECTS;
-Constant MSG_FULLSCORE_OBJECTS "finde diverse Objekte";
+Constant MSG_FULLSCORE_OBJECTS "für diverse Objekte";
 #EndIf;
 #Ifndef MSG_FULLSCORE_ROOMS;
-Constant MSG_FULLSCORE_ROOMS "besuch verschiedene Orte";
+Constant MSG_FULLSCORE_ROOMS "für verschiedene Orte";
 #EndIf;
 #EndIf;
 #Ifndef MSG_FULLSCORE_ACTIONS;
-Constant MSG_FULLSCORE_ACTIONS "mache bemerkenswerte Aktionen";
+Constant MSG_FULLSCORE_ACTIONS "für bemerkenswerte Aktionen";
 #EndIf;
 #EndIf;
 
@@ -1663,7 +1663,7 @@ MSG_RUB_DEFAULT, MSG_SQUEEZE_DEFAULT:
 #IfDef OPTIONAL_FULL_SCORE;
 #Ifdef _MSG_FULLSCORE_START_HAS_CASE;
 	MSG_FULLSCORE_START:
-		print "Die Punktzahl setzt sich wie folgt zusammen:";
+		"Die Punktzahl setzt sich wie folgt zusammen:";
 #EndIf;
 #Ifdef _MSG_FULLSCORE_END_HAS_CASE;
 	MSG_FULLSCORE_END:
@@ -1699,7 +1699,7 @@ MSG_RUB_DEFAULT, MSG_SQUEEZE_DEFAULT:
 #Endif;
 #Ifdef _MSG_RESTART_RESTORE_OR_QUIT_HAS_CASE;
 	MSG_RESTART_RESTORE_OR_QUIT:
-		print "^Möchtest du NEUSTART, WIEDERHERSTELLEN";
+		print "^Möchtest du NEUSTART, LADEN";
 #Ifdef OPTIONAL_PROVIDE_UNDO_FINAL;
 	#Ifdef DEATH_MENTION_UNDO;
 			if(((HDR_GAMEFLAGS->1) & 16) ~= 0)

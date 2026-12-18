@@ -63,6 +63,7 @@ class DE_GameSession(GameSession):
             input=input_bytes,
             capture_output=True,
             timeout=30,
+            cwd=str(GAME_ROOT),
         )
 
         raw = result.stdout.decode(_OUTPUT_ENCODING, errors="replace")
@@ -109,6 +110,7 @@ class ASCII_GameSession(GameSession):
             input=input_bytes,
             capture_output=True,
             timeout=30,
+            cwd=str(GAME_ROOT),
         )
 
         # Decode as latin-1 (lossless for all byte values 0x00-0xFF).
@@ -160,6 +162,15 @@ def compiled_game(story_source: Path, story_z5: Path | None, include_paths: list
         output=STORY_Z5,
     )
     return result.z_file
+
+
+@pytest.fixture(autouse=True)
+def _cleanup_walkthrough_save():
+    """Remove the save file created by the Sterne walkthrough around each test."""
+    save_file = GAME_ROOT / "build" / "sterne_walkthrough.qzl"
+    save_file.unlink(missing_ok=True)
+    yield
+    save_file.unlink(missing_ok=True)
 
 
 @pytest.fixture

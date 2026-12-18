@@ -19,8 +19,10 @@ from PunyTest.asserts import (
 NOT_UNDERSTOOD = "verstehe nicht"
 UNKNOWN_VERB   = "kenne ich nicht"
 
+SAVE_FILE = "build/sterne_walkthrough.qzl"
+
 # Full walkthrough including pronouns, extra verb forms, and talk menu use.
-WALKTHROUGH = [
+PRE_WIN_WALKTHROUGH = [
     "schau",
     "riech",
     "hoer",
@@ -69,9 +71,31 @@ WALKTHROUGH = [
     "1",  # Kurs (NavigatorinBriefing → has_navigatorin_token)
     "1",  # Insel
     "frag steuermann nach wetter",
-    "nimm fernrohr",
-    "untersuche es",
 ]
+
+FINAL_WIN_STEPS = ["nimm fernrohr", "untersuche es"]
+
+WIN_WALKTHROUGH = (
+    PRE_WIN_WALKTHROUGH
+    + ["speichern", SAVE_FILE]
+    + FINAL_WIN_STEPS
+)
+
+# After winning: every option advertised by the German after-game prompt.
+# Restore succeeds from the save taken before the final step; NEUSTART restarts
+# the game, then a normal-play restore returns to the save, and after winning
+# again BEENDEN quits from the after-game prompt.
+AFTER_WIN = [
+    "volle",
+    "laden", SAVE_FILE,
+    *FINAL_WIN_STEPS,
+    "neustart",
+    "laden", SAVE_FILE,
+    *FINAL_WIN_STEPS,
+    "beenden",
+]
+
+WALKTHROUGH = WIN_WALKTHROUGH + AFTER_WIN
 
 
 @pytest.mark.feature("walkthrough")
@@ -228,3 +252,50 @@ def test_end_screen_zuegen(game):
     out = game.run(WALKTHROUGH)
     assert_output_contains(out, "gen")   # covers both Zügen and Zuegen (ASCII dfrotz)
     assert_output_not_contains(out, "Runden")
+
+
+@pytest.mark.feature("walkthrough")
+def test_after_win_volle_shows_full_score(game):
+    """VOLLE on the German after-game prompt prints the full score breakdown."""
+    out = game.run(WIN_WALKTHROUGH + ["volle"])
+    assert_output_contains(out, "Die Punktzahl setzt sich wie folgt zusammen:")
+    assert_output_contains(out, "bemerkenswerte Aktionen")
+    assert_output_contains(out, "insgesamt (von 5)")
+    assert_output_not_contains(out, "mache bemerkenswerte Aktionen")
+    assert any(
+        line.rstrip().endswith("Die Punktzahl setzt sich wie folgt zusammen:")
+        for line in out.lines
+    )
+
+
+@pytest.mark.feature("walkthrough")
+def test_after_win_laden_restores_saved_game(game):
+    """LADEN restores the saved game instead of doing nothing."""
+    out = game.run(WIN_WALKTHROUGH + ["laden", SAVE_FILE])
+    assert_output_not_contains(out, "Fehlgeschlagen")
+    assert out.text.count("Du hast gewonnen!") == 1
+    # After a successful restore the game is playable again, so the appended
+    # 'quit' reaches the normal QuitSub confirmation prompt.
+    assert_output_contains(out, "Bist du sicher, dass du das Spiel beenden willst?")
+
+
+@pytest.mark.feature("walkthrough")
+def test_after_win_laden_missing_file_fails(game):
+    """LADEN reports failure when the save file does not exist."""
+    out = game.run(WIN_WALKTHROUGH + ["laden", "kein_spielstand.sav"])
+    assert_output_contains(out, "Fehlgeschlagen")
+    assert_output_contains(out, "laden")
+
+
+@pytest.mark.feature("walkthrough")
+def test_after_win_neustart_restarts_game(game):
+    """NEUSTART restarts the game from the winning screen."""
+    out = game.run(WIN_WALKTHROUGH + ["neustart"])
+    assert out.text.count("Du wachst auf.") == 2
+
+
+@pytest.mark.feature("walkthrough")
+def test_after_win_beenden_quits_game(game):
+    """BEENDEN quits immediately from the after-game prompt."""
+    out = game.run(WIN_WALKTHROUGH + ["beenden"])
+    assert out.text.count("NEUSTART") == 1

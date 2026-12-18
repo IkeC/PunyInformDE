@@ -77,10 +77,10 @@ Extend 'again' first
 Verb meta 'erneut' 'nochmal'
 	*                                           -> Again;
 
-Verb meta 'beende' 'ende'
+Verb meta 'beende' 'ende' 'beenden'
 	*                                           -> Quit;
 
-Verb meta 'lade'
+Verb meta 'lade' 'laden'
 	*                                           -> Restore;
 
 Verb meta 'neustart'
@@ -109,6 +109,18 @@ Verb meta 'volle' 'vollepunkte'
 	*                                           -> FullScore
 	* 'punkte'                                  -> FullScore;
 #Endif;
+
+! German answers to the after-game prompt (MSG_RESTART_RESTORE_OR_QUIT).
+! The library's after-game loop compares raw dictionary words, so the
+! German meta verbs must be handled there explicitly as well.
+[ _DE_AfterGameOption p_word;
+	if(p_word == 'neustart') @restart;
+	if(p_word == 'laden' or 'lade') <Restore>;
+	if(p_word == 'beenden' or 'beende' or 'ende') @quit;
+#IfDef OPTIONAL_FULL_SCORE;
+	if(p_word == 'volle' or 'vollepunkte') <FullScore>;
+#EndIf;
+];
 
 #IfDef OPTIONAL_EXTENDED_METAVERBS;
 #Ifndef NO_PLACES;

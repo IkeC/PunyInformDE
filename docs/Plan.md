@@ -13,6 +13,11 @@ A complete, release-ready German localisation of PunyInform v6.9, with:
 - VS Code tasks for Build and interactive testing
 
 Recent progress:
+- Fixed the German after-game prompt (issue #27): `NEUSTART`,
+  `LADEN`, `BEENDEN`, and `VOLLE` now work from the winning
+  screen. Added `laden`/`beenden` German meta verbs and
+  `_DE_AfterGameOption`; the Sterne walkthrough now saves and restores
+  (including ASCII mode) and exercises all options.
 - German take success feedback now uses an object-aware line (`Du nimmst ...
   an dich.`) instead of the generic `In Ordnung.` fallback.
 - Synced with PunyInform 6.9 and the subsequent Z6 transcript fix. Includes

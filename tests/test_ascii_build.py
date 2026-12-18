@@ -25,6 +25,8 @@ from PunyTest.asserts import (
 NOT_UNDERSTOOD = "verstehe nicht"
 UNKNOWN_VERB   = "kenne ich nicht"
 
+ASCII_SAVE_FILE = "build/sterne_walkthrough.qzl"
+
 ASCII_WALKTHROUGH = [
     "schau",
     "untersuche schreibtisch",
@@ -60,6 +62,8 @@ ASCII_WALKTHROUGH = [
     "rede mit navigatorin",
     "1",
     "1",
+    "speichern",
+    ASCII_SAVE_FILE,
     "nimm fernrohr",
     "untersuche fernrohr",
 ]
@@ -159,6 +163,25 @@ def test_ascii_walkthrough_full_score(game_ascii):
     """ASCII walkthrough achieves maximum score (5/5)."""
     out = game_ascii.run(ASCII_WALKTHROUGH)
     assert_output_contains(out, "5")
+
+
+@pytest.mark.feature("ascii")
+def test_ascii_after_win_options(game_ascii):
+    """German after-game prompt options work in ASCII mode as well."""
+    out = game_ascii.run(ASCII_WALKTHROUGH + ["volle", "beenden"])
+    assert_output_contains(out, "Die Punktzahl setzt sich wie folgt zusammen:")
+    assert_output_contains(out, "fuer bemerkenswerte Aktionen")
+    # One prompt before VOLLE, one before BEENDEN; none after BEENDEN.
+    assert out.text.count("NEUSTART") == 2
+
+
+@pytest.mark.feature("ascii")
+def test_ascii_after_win_laden_restores_saved_game(game_ascii):
+    """LADEN restores the saved game in ASCII mode."""
+    out = game_ascii.run(ASCII_WALKTHROUGH + ["laden", ASCII_SAVE_FILE])
+    assert_output_not_contains(out, "Fehlgeschlagen")
+    assert out.text.count("gewonnen") == 1
+    assert_output_contains(out, "Bist du sicher, dass du das Spiel beenden willst?")
 
 
 @pytest.mark.feature("ascii")

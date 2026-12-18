@@ -90,5 +90,18 @@ rede mit papagei
 rede mit der navigatorin
 1
 1
+speichern
+build/sterne_walkthrough.qzl
 nimm das fernrohr
 untersuche es
+volle
+laden
+build/sterne_walkthrough.qzl
+nimm das fernrohr
+untersuche es
+neustart
+laden
+build/sterne_walkthrough.qzl
+nimm das fernrohr
+untersuche es
+beenden
